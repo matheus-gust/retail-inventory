@@ -1,0 +1,389 @@
+{
+	"info": {
+		"_postman_id": "1a199391-ff3c-4be0-8588-765b914e85f1",
+		"name": "Retail Commands API",
+		"description": "Coleção com todos os comandos do Retail (Inventory, Product, Warehouse)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "16325289"
+	},
+	"item": [
+		{
+			"name": "Inventory",
+			"item": [
+				{
+					"name": "Restock Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"quantity\": 50,\n  \"location\": \"A1-05\",\n  \"batchNumber\": \"BATCH-2025\",\n  \"expirationDate\": \"2025-12-31T23:59:59\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/restock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"restock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reserve Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"quantity\": 10\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/reserve",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"reserve"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Reservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"quantity\": 5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/cancel-reservation",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"cancel-reservation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Sale",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"quantity\": 3\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/sale",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"sale"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Adjust Damage",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"quantity\": 2,\n  \"reason\": \"Produto quebrado durante transporte\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/damage",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"damage"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Thresholds",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"warehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"minimumStockLevel\": 5,\n  \"maximumStockLevel\": 100\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/thresholds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"thresholds"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Move Stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"11111111-1111-1111-1111-111111111111\",\n  \"fromWarehouseId\": \"22222222-2222-2222-2222-222222222222\",\n  \"toWarehouseId\": \"33333333-3333-3333-3333-333333333333\",\n  \"quantity\": 15,\n  \"location\": \"B2-10\",\n  \"batchNumber\": \"BATCH-2025\",\n  \"expirationDate\": \"2026-01-01T00:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/inventories/move",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"inventories",
+								"move"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product",
+			"item": [
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"SKU123\",\n  \"name\": \"Notebook Gamer\",\n  \"description\": \"Notebook de alto desempenho\",\n  \"category\": \"Eletrônicos\",\n  \"price\": 5998.90,\n  \"brand\": \"Dell\",\n  \"model\": \"Alienware X15\",\n  \"ean\": \"7891234567890\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"SKU123\",\n  \"name\": \"Notebook Gamer Atualizado\",\n  \"description\": \"Notebook atualizado\",\n  \"category\": \"Eletrônicos\",\n  \"price\": 6499.90,\n  \"brand\": \"Sansumg\",\n  \"model\": \"Alienware X16\",\n  \"ean\": \"7891234567890\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/products/8e1b2b05-cfeb-400d-840b-df49f7acc5da",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"products",
+								"8e1b2b05-cfeb-400d-840b-df49f7acc5da"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/products/11111111-1111-1111-1111-111111111111",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"products",
+								"11111111-1111-1111-1111-111111111111"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Warehouse",
+			"item": [
+				{
+					"name": "Create Warehouse",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Centro SP - 2\",\n  \"address\": \"Rua A, 123\",\n  \"city\": \"São Paulo\",\n  \"state\": \"SP\",\n  \"country\": \"Brasil\",\n  \"postalCode\": \"01000-000\",\n  \"phone\": \"+55 11 99999-0000\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/warehouses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"warehouses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Warehouse",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Centro SP - Atualizado\",\n  \"address\": \"Rua Nova, 456\",\n  \"city\": \"São Paulo\",\n  \"state\": \"SP\",\n  \"country\": \"Brasil\",\n  \"postalCode\": \"01000-000\",\n  \"phone\": \"+55 11 98888-1111\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/warehouses/44d0e692-eaaa-4e5b-9774-e219853823de",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"warehouses",
+								"44d0e692-eaaa-4e5b-9774-e219853823de"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Warehouse",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/commands/warehouses/22222222-2222-2222-2222-222222222222",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commands",
+								"warehouses",
+								"22222222-2222-2222-2222-222222222222"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081"
+		}
+	]
+}

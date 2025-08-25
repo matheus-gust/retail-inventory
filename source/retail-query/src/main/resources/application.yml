@@ -1,0 +1,38 @@
+spring:
+  application.name: retail-query
+  datasource:
+    url: jdbc:h2:file:./query-data/query-db;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/query
+    validate-on-migrate: true
+    baseline-on-migrate: true
+    encoding: UTF-8
+    table: flyway_schema_history
+
+  h2:
+    console:
+      enabled: true
+      path: /h2
+
+  kafka:
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.mssys.retail.shared.events"
+server:
+  port: 7071
+logging:
+  level:
+    org.flywaydb.core: INFO
+    org.hibernate.tool.hbm2ddl: INFO
